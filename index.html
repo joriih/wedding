@@ -234,18 +234,16 @@ body{background:#e8e5de}#app{box-shadow:0 12px 60px #30312d14}
 @media(hover:hover){#gallery .photo:hover img{filter:brightness(1.035)}}
 @media(prefers-reduced-motion:reduce){#gallery.motion-ready .photo{opacity:1;transform:none;transition:none}}
 </style><style id="paper-invitation-palette">
-:root{--paper:#faf9f5;--paper2:#f2efe8;--ink:#36332e;--sub:#82796e;--line:#e4ddd1;--accent:#e83d19;--navy:#e83d19;--blush:#e9aa91}
+:root{--paper:#faf9f5;--paper2:#f2efe8;--ink:#36332e;--sub:#82796e;--line:#e4ddd1;--accent:#505947;--navy:#505947;--blush:#777f69;--vermilion:#e83d19}
 html,body,#app,main,.cover,.intro,.cal,.contacts,.giving,.letter-area,.guestbook{background:var(--paper)}
-#introTitle,.contacts h2,.giving h2,.guestbook h2,.date-line,#miniroom .room-song-title{color:var(--accent)}
-#gallery .photo .num{color:var(--accent);opacity:.85}
+#gallery .photo .num{color:var(--vermilion);opacity:.85}
 #gallery .photo-story{position:relative}
-#gallery .photo-story:not(:first-child)::before{content:'';position:absolute;top:-45px;left:0;width:24px;height:1px;background:var(--accent);opacity:.6}
+#gallery .photo-story:not(:first-child)::before{content:'';position:absolute;top:-45px;left:0;width:24px;height:1px;background:var(--line);opacity:1}
 #gallery .story-ring::before{left:calc(50% - 12px)!important}
 .cal-card,.letter{background:var(--paper);box-shadow:none}
-.cal-grid .dy.on b{background:var(--accent);color:var(--paper)}
-.actions a{color:var(--accent);border-color:var(--line);background:transparent}
-.share-btn{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-.share-link{background:transparent;color:var(--accent)}
+.cal{--accent:var(--vermilion)}
+.cal-dday{background:#fbece5;color:var(--vermilion)}
+.cal-grid .dy.on b{color:var(--paper)}
 .family-names{border-color:var(--line)}
 </style></head><body>
 <div id="app"><main>
