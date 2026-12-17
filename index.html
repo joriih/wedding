@@ -245,7 +245,11 @@ html,body,#app,main,.cover,.intro,.cal,.contacts,.giving,.letter-area,.guestbook
 .cal-dday{background:#fbece5;color:var(--vermilion)}
 .cal-grid .dy.on b{color:var(--paper)}
 .family-names{border-color:var(--line)}
-</style></head><body>
+</style><style id="full-screen-cover">
+/* Keep the opening photograph filling the entire screen, including iOS in-app browsers. */
+.cover{position:relative;display:block;box-sizing:border-box;height:100vh;height:100lvh;min-height:100vh;min-height:max(100lvh,var(--cover-viewport-height,0px));overflow:hidden;flex-shrink:0}
+.cover #coverPhoto{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;object-fit:cover;object-position:50% 48%}
+</style><script>(()=>{const sync=()=>{const h=Math.ceil(Math.max(window.innerHeight||0,document.documentElement.clientHeight||0,window.visualViewport?.height||0));document.documentElement.style.setProperty('--cover-viewport-height',h+'px')};sync();window.addEventListener('resize',sync,{passive:true});window.visualViewport?.addEventListener('resize',sync,{passive:true});window.addEventListener('pageshow',sync)})();</script></head><body>
 <div id="app"><main>
 <section class="cover" aria-label="두 사람의 사진"><img id="coverPhoto" src="img/cover-web.webp" width="1080" height="1620" loading="eager" fetchpriority="high" decoding="async" alt="잔디밭에서 함께 인사하는 두 사람"></section>
 <section class="intro paper-section"><h2 id="introTitle">서로의 가장 가까운 사람이 되어<br>평생을 함께하기로 했습니다.</h2><div id="introText" class="intro-copy">저희 두 사람의 뜻을 모아<br>별도의 예식 없이 저희만의 방식으로<br>결혼을 기념하고자 합니다.<br><br>직접 모시고 인사드리는 자리를 대신하여<br>그동안 저희를 아껴주신 분들께<br>감사의 마음을 담아 결혼 소식을 전합니다.<br><br>서로에게 좋은 사람이 되어<br>오래도록 행복하게 살겠습니다.</div><div class="family-names" aria-label="혼주 및 신랑 신부"><p>김종훈 · 노미옥<span>의 아들</span> <strong>김희태</strong></p><p>조종오 · 백경화<span>의 딸</span> <strong>조희연</strong></p></div><div class="date-line"><span id="dateLine">2027.04.24</span><span id="dateNote"></span></div></section>
