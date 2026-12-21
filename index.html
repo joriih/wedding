@@ -253,18 +253,19 @@ html,body,#app,main,.cover,.intro,.cal,.contacts,.giving,.letter-area,.guestbook
 .cal-grid .dy.on b{color:var(--paper)}
 .family-names{border-color:var(--line)}
 </style><style id="full-screen-cover">
-/* Keep the opening photograph filling the entire screen, including iOS in-app browsers. */
-.cover{position:relative;display:block;box-sizing:border-box;width:100%;height:100vh;height:100lvh;min-height:0;max-height:none;overflow:hidden;flex-shrink:0;margin:0;padding:0}
- /* iOS in-app browsers can draw their floating bottom toolbar over page content below the reported viewport. Keep the opening photo tall enough to cover that area, without exposing the next section. Use stable viewport units so the photo does not resize during scroll. */
+/* Preserve the full poster at its native 2:3 ratio. Extend the sampled lower-edge grass color to fill the remainder of the opening screen. */
+.cover{--cover-tail:#070c04;position:relative;display:block;box-sizing:border-box;width:100%;height:auto;min-height:100vh;min-height:100lvh;max-height:none;overflow:hidden;flex-shrink:0;margin:0;padding:0;background:var(--cover-tail)}
 @supports (-webkit-touch-callout:none){
   @media (max-width:600px) and (orientation:portrait) and (display-mode:browser){
-    .cover{height:100vh;height:max(100lvh,calc(100svh + 84px))}
+    .cover{min-height:100vh;min-height:max(100lvh,calc(100svh + 84px))}
   }
 }
-.cover #coverPhoto{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;object-fit:cover;object-position:center}
+.cover .cover-art{position:relative;width:100%;line-height:0}
+.cover #coverPhoto{position:static;width:100%;height:auto;aspect-ratio:2/3;max-width:none;max-height:none;display:block;object-fit:contain;object-position:center}
+.cover .cover-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.5%;background:linear-gradient(to bottom,transparent,var(--cover-tail));pointer-events:none}
 .cover .cover-next{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:32%;height:12%;min-height:44px;z-index:1;border-radius:4px;-webkit-tap-highlight-color:transparent}
 @media(max-width:470px){#app{max-width:none;width:100%;margin:0}}
-@supports not (height:100dvh){.cover{height:var(--cover-viewport-height,100vh)}}
+@supports not (height:100dvh){.cover{min-height:var(--cover-viewport-height,100vh)}}
 </style><script>(()=>{const sync=()=>{const h=Math.ceil(window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight);document.documentElement.style.setProperty('--cover-viewport-height',h+'px')};sync();window.addEventListener('resize',sync,{passive:true});window.visualViewport?.addEventListener('resize',sync,{passive:true});window.addEventListener('pageshow',sync)})();</script><style id="compact-closing">
 .giving{padding-bottom:28px}
 .letter-area{background:var(--paper);margin-top:0;padding:20px 30px 36px}
@@ -274,7 +275,7 @@ html,body,#app,main,.cover,.intro,.cal,.contacts,.giving,.letter-area,.guestbook
 .share-area{padding:24px 0 0}
 </style></head><body>
 <div id="app"><main>
-<section class="cover" aria-label="결혼 소식"><img id="coverPhoto" src="img/wedding-cover-handwritten.jpeg" width="1024" height="1536" loading="eager" fetchpriority="high" decoding="async" alt="We're Getting Married, 2027년 5월 1일 토요일. 잔디밭에서 함께 인사하는 두 사람"><a class="cover-next" href="#invitation-intro" aria-label="결혼 소식 읽기"></a></section>
+<section class="cover" aria-label="결혼 소식"><div class="cover-art"><img id="coverPhoto" src="img/wedding-cover-handwritten.jpeg" width="1024" height="1536" loading="eager" fetchpriority="high" decoding="async" alt="We're Getting Married, 2027년 5월 1일 토요일. 잔디밭에서 함께 인사하는 두 사람"><a class="cover-next" href="#invitation-intro" aria-label="결혼 소식 읽기"></a></div></section>
 <section id="invitation-intro" class="intro paper-section"><h2 id="introTitle">서로의 가장 가까운 사람이 되어<br>평생을 함께하기로 했습니다.</h2><div id="introText" class="intro-copy">저희 두 사람의 뜻을 모아<br>별도의 예식 없이 저희만의 방식으로<br>결혼을 기념하고자 합니다.<br><br>직접 모시고 인사드리는 자리를 대신하여<br>그동안 저희를 아껴주신 분들께<br>감사의 마음을 담아 결혼 소식을 전합니다.<br><br>서로에게 좋은 사람이 되어<br>오래도록 행복하게 살겠습니다.</div><div class="family-names" aria-label="혼주 및 신랑 신부"><p>김종훈 · 노미옥<span>의 아들</span> <strong>김희태</strong></p><p>조종오 · 백경화<span>의 딸</span> <strong>조희연</strong></p></div><div class="date-line"><span id="dateLine">2027.05.01</span><span id="dateNote"></span></div></section>
 <section class="cal" id="calendar"><div class="cal-card"><div class="cal-top"><div><div class="cal-month" id="calMonth">5월</div><div class="cal-year" id="calYear">2027년 · 토요일</div></div><span class="cal-dday" id="calDdayText">5월 1일</span></div><div class="cal-grid" id="calGrid"><span class="wd sun">일</span><span class="wd">월</span><span class="wd">화</span><span class="wd">수</span><span class="wd">목</span><span class="wd">금</span><span class="wd">토</span><span></span><span></span><span></span><span></span><span></span><span></span><span class="dy on"><b>1</b></span><span class="dy sun"><b>2</b></span><span class="dy"><b>3</b></span><span class="dy"><b>4</b></span><span class="dy"><b>5</b></span><span class="dy"><b>6</b></span><span class="dy"><b>7</b></span><span class="dy"><b>8</b></span><span class="dy sun"><b>9</b></span><span class="dy"><b>10</b></span><span class="dy"><b>11</b></span><span class="dy"><b>12</b></span><span class="dy"><b>13</b></span><span class="dy"><b>14</b></span><span class="dy"><b>15</b></span><span class="dy sun"><b>16</b></span><span class="dy"><b>17</b></span><span class="dy"><b>18</b></span><span class="dy"><b>19</b></span><span class="dy"><b>20</b></span><span class="dy"><b>21</b></span><span class="dy"><b>22</b></span><span class="dy sun"><b>23</b></span><span class="dy"><b>24</b></span><span class="dy"><b>25</b></span><span class="dy"><b>26</b></span><span class="dy"><b>27</b></span><span class="dy"><b>28</b></span><span class="dy"><b>29</b></span><span class="dy sun"><b>30</b></span><span class="dy"><b>31</b></span></div></div><p class="cal-note" id="calNote"></p></section>
 
