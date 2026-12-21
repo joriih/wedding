@@ -267,10 +267,14 @@ html,body,#app,main,.cover,.intro,.cal,.contacts,.giving,.letter-area,.guestbook
   .cover .cover-next{z-index:2}
 }
 .cover #coverPhoto{position:static;width:100%;height:auto;aspect-ratio:2/3;max-width:none;max-height:none;display:block;object-fit:contain;object-position:center}
-/* Reflect the bottom 6.67% of the original photo (below all lettering) so its edge joins the extension without a visible color break. The original artwork retains its ratio. */
-.cover .cover-extension{position:relative;min-height:0;width:100%;overflow:hidden;background:var(--cover-tail);line-height:0}
-.cover .cover-extension::before{content:"";position:absolute;inset:0;background:url("img/wedding-cover-handwritten.jpeg") center bottom/100% 1500% no-repeat;transform:scaleY(-1);pointer-events:none}
-.cover .cover-extension::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 0%,rgba(7,12,4,.13) 100%);pointer-events:none}
+/* Keep the grass at the same scale as the photo. Only the extra space is painted. */
+.cover .cover-extension{position:relative;min-height:0;width:100%;overflow:hidden;background:#050a03;pointer-events:none}
+.cover .cover-extension::before{
+  content:"";position:absolute;top:0;left:0;width:100%;padding-top:93.75%; /* 960 / 1024 */
+  background:
+    linear-gradient(to bottom,rgba(5,10,3,0),rgba(5,10,3,.46) 27%,rgba(5,10,3,.91) 78%,#050a03),
+    url("img/cover-grass.webp") center top / 100% auto no-repeat;
+}
 .cover .cover-next{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:32%;height:12%;min-height:44px;z-index:2;border-radius:4px;-webkit-tap-highlight-color:transparent}
 @media(max-width:470px){#app{max-width:none;width:100%;margin:0}}
 @supports not (height:100dvh){.cover{min-height:var(--cover-viewport-height,100vh)}}
