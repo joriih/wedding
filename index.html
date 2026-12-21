@@ -254,7 +254,13 @@ html,body,#app,main,.cover,.intro,.cal,.contacts,.giving,.letter-area,.guestbook
 .family-names{border-color:var(--line)}
 </style><style id="full-screen-cover">
 /* Keep the opening photograph filling the entire screen, including iOS in-app browsers. */
-.cover{position:relative;display:block;box-sizing:border-box;width:100%;height:100vh;height:100dvh;min-height:0;max-height:none;overflow:hidden;flex-shrink:0;margin:0;padding:0}
+.cover{position:relative;display:block;box-sizing:border-box;width:100%;height:100vh;height:100lvh;min-height:0;max-height:none;overflow:hidden;flex-shrink:0;margin:0;padding:0}
+ /* iOS in-app browsers can draw their floating bottom toolbar over page content below the reported viewport. Keep the opening photo tall enough to cover that area, without exposing the next section. Use stable viewport units so the photo does not resize during scroll. */
+@supports (-webkit-touch-callout:none){
+  @media (max-width:600px) and (orientation:portrait) and (display-mode:browser){
+    .cover{height:100vh;height:max(100lvh,calc(100svh + 84px))}
+  }
+}
 .cover #coverPhoto{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;object-fit:cover;object-position:center}
 .cover .cover-next{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:32%;height:12%;min-height:44px;z-index:1;border-radius:4px;-webkit-tap-highlight-color:transparent}
 @media(max-width:470px){#app{max-width:none;width:100%;margin:0}}
