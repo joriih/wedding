@@ -261,9 +261,14 @@ html,body,#app,main,.cover,.intro,.cal,.contacts,.giving,.letter-area,.guestbook
   }
 }
 .cover .cover-art{position:relative;width:100%;line-height:0}
+/* The handwritten V is centered independently, using only a feathered crop of the original artwork. The rest of the image stays untouched. */
+@supports ((-webkit-mask-image:radial-gradient(black,transparent)) or (mask-image:radial-gradient(black,transparent))){
+  .cover .cover-art::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("img/wedding-cover-handwritten.jpeg") center/100% 100% no-repeat;transform:translateX(-1.85546875%);-webkit-mask-image:radial-gradient(ellipse 12% 4.3% at 51.85546875% 90.85286458%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 12% 4.3% at 51.85546875% 90.85286458%,#000 78%,transparent 100%);z-index:1}
+  .cover .cover-next{z-index:2}
+}
 .cover #coverPhoto{position:static;width:100%;height:auto;aspect-ratio:2/3;max-width:none;max-height:none;display:block;object-fit:contain;object-position:center}
 .cover .cover-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.5%;background:linear-gradient(to bottom,transparent,var(--cover-tail));pointer-events:none}
-.cover .cover-next{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:32%;height:12%;min-height:44px;z-index:1;border-radius:4px;-webkit-tap-highlight-color:transparent}
+.cover .cover-next{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:32%;height:12%;min-height:44px;z-index:2;border-radius:4px;-webkit-tap-highlight-color:transparent}
 @media(max-width:470px){#app{max-width:none;width:100%;margin:0}}
 @supports not (height:100dvh){.cover{min-height:var(--cover-viewport-height,100vh)}}
 </style><script>(()=>{const sync=()=>{const h=Math.ceil(window.visualViewport?.height||window.innerHeight||document.documentElement.clientHeight);document.documentElement.style.setProperty('--cover-viewport-height',h+'px')};sync();window.addEventListener('resize',sync,{passive:true});window.visualViewport?.addEventListener('resize',sync,{passive:true});window.addEventListener('pageshow',sync)})();</script><style id="compact-closing">
